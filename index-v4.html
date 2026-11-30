@@ -163,3 +163,210 @@ card.style.display=matchesCategory&&matchesSearch?'block':'none';
 
 </body>
 </html>
+
+<button onclick="alert('Demo only. Connect the boutique enquiry channel before launch.')">Enquire now</button>
+</section>
+
+<footer>
+<div><span>NEXORA StylePass</span></div>
+One Scan. Everything Connected.<br>
+Digital product guide demonstration.<br>
+Prices and products are sample data.
+</footer>
+
+<script>
+let currentFilter='All';
+
+function setFilter(category,button){
+currentFilter=category;
+document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+filterProducts();
+}
+
+function filterProducts(){
+let query=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.card').forEach(card=>{
+let matchesCategory=currentFilter==='All'||card.dataset.category===currentFilter;
+let matchesSearch=card.dataset.name.toLowerCase().includes(query);
+card.style.display=matchesCategory&&matchesSearch?'block':'none';
+});
+}
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA StylePass | Boutique Collection</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#09090c;color:#f5f3f7;font-family:Arial,sans-serif}
+header{padding:24px 20px;border-bottom:1px solid #24232a}
+.logo{letter-spacing:5px;font-size:24px;font-weight:bold;color:#c4a3ff}
+.tag{font-size:10px;letter-spacing:2px;color:#888;margin-top:6px}
+.hero{padding:45px 22px 30px}
+.hero small{color:#c4a3ff;letter-spacing:3px}
+.hero h1{font-size:38px;margin:16px 0;line-height:1.2}
+.hero h1 span{color:#c4a3ff}
+.hero p{color:#aaa;line-height:1.7;font-size:14px;max-width:400px}
+.search{padding:0 20px 20px}
+.search input{width:100%;background:#15151b;border:1px solid #30303a;color:white;padding:15px;border-radius:10px}
+.filters{display:flex;gap:10px;overflow-x:auto;padding:0 20px 25px}
+.filters button{border:1px solid #37343e;background:#15151b;color:white;padding:11px 17px;border-radius:25px;white-space:nowrap}
+.filters button.active{background:#8b5cf6;border-color:#8b5cf6}
+.heading{padding:0 20px 20px}
+.heading h2{font-size:22px}
+.heading p{font-size:12px;color:#888;margin-top:7px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 15px}
+.card{border:1px solid #272630;background:#14141a;border-radius:15px;overflow:hidden}
+.photo{height:175px;background:linear-gradient(145deg,#292333,#15151a);display:flex;align-items:center;justify-content:center;font-size:52px}
+.card-content{padding:14px}
+.card h3{font-size:14px;line-height:1.4}
+.price{color:#c4a3ff;font-weight:bold;margin:9px 0}
+.description{font-size:11px;color:#aaa;line-height:1.6}
+.details{margin-top:12px;border-top:1px solid #2b2932;padding-top:10px;font-size:11px;color:#888;line-height:1.8}
+.label{font-size:9px;color:#c4a3ff;letter-spacing:1px;margin-bottom:8px}
+.enquiry{margin:35px 20px;padding:25px;border:1px solid #48315f;background:linear-gradient(145deg,#191320,#111116);border-radius:16px}
+.enquiry h2{font-size:22px;margin-bottom:12px}
+.enquiry p{font-size:13px;color:#aaa;line-height:1.7}
+.enquiry button{background:#8b5cf6;color:white;border:0;padding:14px 18px;border-radius:10px;margin-top:20px;font-weight:bold}
+footer{text-align:center;padding:30px 20px;border-top:1px solid #252530;color:#777;font-size:12px;line-height:2}
+footer strong{color:#c4a3ff;letter-spacing:2px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">NEXORA</div>
+<div class="tag">ONE SCAN. EVERYTHING CONNECTED.</div>
+</header>
+
+<section class="hero">
+<small>THE DIGITAL BOUTIQUE EXPERIENCE</small>
+<h1>Find your<br><span>signature style.</span></h1>
+<p>Explore our curated collection. Discover the details behind every piece and find a style that speaks to you.</p>
+</section>
+
+<div class="search">
+<input type="search" id="search" placeholder="Search the collection..." oninput="filterProducts()">
+</div>
+
+<div class="filters">
+<button class="active" onclick="setFilter('All',this)">All</button>
+<button onclick="setFilter('Dress',this)">Dresses</button>
+<button onclick="setFilter('Top',this)">Tops</button>
+<button onclick="setFilter('Accessory',this)">Accessories</button>
+</div>
+
+<section class="heading">
+<h2>The Collection</h2>
+<p>Thoughtfully selected pieces for your wardrobe.</p>
+</section>
+
+<div class="grid" id="products">
+
+<div class="card" data-category="Dress" data-name="Midnight Elegance">
+<div class="photo">👗</div>
+<div class="card-content">
+<div class="label">EVENING EDIT</div>
+<h3>Midnight Elegance</h3>
+<div class="price">₹1,899</div>
+<p class="description">A refined silhouette designed for elegant evening occasions.</p>
+<div class="details">SIZES · S, M, L<br>COLOUR · BLACK<br>FABRIC · SATIN</div>
+</div>
+</div>
+
+<div class="card" data-category="Top" data-name="Lavender Muse">
+<div class="photo">🪻</div>
+<div class="card-content">
+<div class="label">EVERYDAY EDIT</div>
+<h3>Lavender Muse</h3>
+<div class="price">₹999</div>
+<p class="description">A relaxed style with a soft colour palette and versatile appeal.</p>
+<div class="details">SIZES · S, M, L<br>COLOUR · LAVENDER<br>FABRIC · COTTON BLEND</div>
+</div>
+</div>
+
+<div class="card" data-category="Dress" data-name="Rose Aura">
+<div class="photo">🌸</div>
+<div class="card-content">
+<div class="label">FLORAL EDIT</div>
+<h3>Rose Aura</h3>
+<div class="price">₹2,299</div>
+<p class="description">A floral-inspired look designed for effortless styling.</p>
+<div class="details">SIZES · S, M, L<br>COLOUR · ROSE<br>FABRIC · RAYON</div>
+</div>
+</div>
+
+<div class="card" data-category="Accessory" data-name="Golden Glow">
+<div class="photo">✨</div>
+<div class="card-content">
+<div class="label">ACCESSORY EDIT</div>
+<h3>Golden Glow</h3>
+<div class="price">₹599</div>
+<p class="description">A subtle finishing detail to complement different looks.</p>
+<div class="details">SIZE · ONE SIZE<br>COLOUR · GOLD<br>MATERIAL · ALLOY</div>
+</div>
+</div>
+
+<div class="card" data-category="Top" data-name="Classic White">
+<div class="photo">🤍</div>
+<div class="card-content">
+<div class="label">ESSENTIAL EDIT</div>
+<h3>Classic White</h3>
+<div class="price">₹799</div>
+<p class="description">A simple wardrobe essential with timeless versatility.</p>
+<div class="details">SIZES · S, M, L<br>COLOUR · WHITE<br>FABRIC · COTTON</div>
+</div>
+</div>
+
+<div class="card" data-category="Dress" data-name="Velvet Dream">
+<div class="photo">🖤</div>
+<div class="card-content">
+<div class="label">LUXE EDIT</div>
+<h3>Velvet Dream</h3>
+<div class="price">₹2,499</div>
+<p class="description">Rich textures and a sophisticated look for special occasions.</p>
+<div class="details">SIZES · S, M, L<br>COLOUR · WINE<br>FABRIC · VELVET BLEND</div>
+</div>
+</div>
+
+</div>
+
+<section class="enquiry">
+<h2>Have a question about a piece?</h2>
+<p>Contact the boutique to ask about availability, product details or sizing. This demo does not yet connect to a real enquiry service.</p>
+<button onclick="alert('Demo only. A real boutique enquiry service has not been connected yet.')">Enquire about a product</button>
+</section>
+
+<footer>
+<strong>NEXORA StylePass</strong><br>
+ONE SCAN. EVERYTHING CONNECTED.<br>
+Sample boutique experience · Sample products and prices
+</footer>
+
+<script>
+let currentFilter='All';
+
+function setFilter(category,button){
+currentFilter=category;
+document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+filterProducts();
+}
+
+function filterProducts(){
+let query=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.card').forEach(card=>{
+let categoryMatch=currentFilter==='All'||card.dataset.category===currentFilter;
+let searchMatch=card.dataset.name.toLowerCase().includes(query);
+card.style.display=categoryMatch&&searchMatch?'block':'none';
+});
+}
+</script>
+</body>
+</html>
